@@ -1,103 +1,81 @@
-import Image from "next/image";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { getSessionUser } from "@/lib/auth";
+import { AppShell } from "@/components/app-shell";
 
-export default function Home() {
+export default async function HomePage() {
+  const user = await getSessionUser();
+  if (user) redirect("/feed");
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <AppShell user={null}>
+      <section className="relative overflow-hidden rounded-[2rem] border border-black/8 bg-[var(--ink)] px-6 py-16 text-[var(--paper)] sm:px-12 sm:py-20">
+        <div className="hero-grid pointer-events-none absolute inset-0 opacity-70" />
+        <div className="pointer-events-none absolute -right-16 top-8 h-56 w-56 rounded-full bg-[var(--signal)]/30 blur-3xl" />
+        <div className="pointer-events-none absolute -left-10 bottom-0 h-48 w-48 rounded-full bg-[var(--teal)]/35 blur-3xl" />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+        <div className="relative max-w-2xl animate-rise">
+          <p className="mb-4 font-[family-name:var(--font-display)] text-5xl tracking-tight sm:text-7xl">
+            Pulse
+          </p>
+          <h1 className="max-w-xl text-2xl font-medium leading-snug tracking-tight text-white/92 sm:text-3xl">
+            A calm social feed you can clone, seed, and demo in minutes.
+          </h1>
+          <p className="mt-4 max-w-lg text-base leading-relaxed text-white/70">
+            Auth, posts, likes, comments, profiles, follows, notifications, and an
+            offline-friendly caption helper — built as a hiring portfolio piece,
+            not a feature landfill.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/login"
+              className="rounded-xl bg-[var(--signal)] px-5 py-3 text-sm font-semibold text-white shadow-[0_16px_40px_-16px_rgba(255,77,109,0.9)] transition hover:brightness-110"
+            >
+              Try the demo
+            </Link>
+            <Link
+              href="/register"
+              className="rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/10"
+            >
+              Create an account
+            </Link>
+          </div>
+          <p className="mt-6 text-sm text-white/55">
+            Demo: <span className="text-white/85">alex@pulse.app</span> /{" "}
+            <span className="text-white/85">password123</span>
+          </p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </section>
+
+      <section className="mt-8 grid gap-4 md:grid-cols-3">
+        {[
+          {
+            title: "Real social loops",
+            body: "Compose, like, comment, follow, and get notified — every primary control does something.",
+          },
+          {
+            title: "Local-first demo",
+            body: "Prisma + SQLite + seed data. No Docker, no cloud account required to impress a recruiter.",
+          },
+          {
+            title: "Graceful AI",
+            body: "Caption suggestions work offline. Drop in OPENAI_API_KEY when you want the live path.",
+          },
+        ].map((item, index) => (
+          <article
+            key={item.title}
+            className="surface-panel animate-rise p-5"
+            style={{ animationDelay: `${index * 80}ms` }}
+          >
+            <h2 className="font-[family-name:var(--font-display)] text-xl tracking-tight">
+              {item.title}
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[var(--muted)]">
+              {item.body}
+            </p>
+          </article>
+        ))}
+      </section>
+    </AppShell>
   );
 }
